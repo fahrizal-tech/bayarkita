@@ -22,7 +22,7 @@ Aplikasi web **Single Page Application (SPA)** simulasi pembayaran tagihan multi
 
 - **Live Demo (GitHub Pages):** [https://fahrizal-tech.github.io/bayarkita/](https://fahrizal-tech.github.io/bayarkita/)
 - **Repositori GitHub:** [https://github.com/fahrizal-tech/bayarkita](https://github.com/fahrizal-tech/bayarkita)
-- **Video Demo YouTube (maks. 5 menit):** `[Tambahkan link video YouTube di sini]`
+- **Video Demo YouTube (maks. 5 menit):** [https://youtu.be/aGzYLEizMUg](https://youtu.be/aGzYLEizMUg)
 
 ---
 

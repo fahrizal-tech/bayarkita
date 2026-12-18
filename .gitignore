@@ -17,4 +17,5 @@ secrets.*
 
 # Local packaging & optional demo script
 *.zip
+*.mp4
 DEMO_SCRIPT.md
