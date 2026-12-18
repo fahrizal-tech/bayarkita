@@ -1,0 +1,16 @@
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log
+
+# Environment & local secrets (prevent accidental commits)
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+secrets.*
