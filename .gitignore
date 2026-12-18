@@ -14,3 +14,7 @@ desktop.ini
 *.p12
 *.pfx
 secrets.*
+
+# Local packaging & optional demo script
+*.zip
+DEMO_SCRIPT.md
