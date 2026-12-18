@@ -18,8 +18,8 @@ Tidak memerlukan instalasi `npm`, build tool, maupun server backend:
 
 ## Link Demo
 
-- **Live Demo:** `[Tambahkan link demo di sini — contoh: https://username.github.io/bayarkita]`
-- **Repositori:** `[Tambahkan link GitHub di sini]`
+- **Live Demo (GitHub Pages):** [https://fahrizal-tech.github.io/bayarkita/](https://fahrizal-tech.github.io/bayarkita/)
+- **Repositori GitHub:** [https://github.com/fahrizal-tech/bayarkita](https://github.com/fahrizal-tech/bayarkita)
 
 ---
 
@@ -89,13 +89,28 @@ Tidak memerlukan instalasi `npm`, build tool, maupun server backend:
 
 ---
 
+## Keamanan & Privasi
+
+Aplikasi ini dirancang murni sisi klien (*client-side static SPA*) sehingga aman dipublikasikan di GitHub Pages:
+
+- **HTTPS Enforced** aktif pada GitHub Pages.
+- **Content Security Policy (CSP)** membatasi sumber script, style, font, dan gambar hanya ke domain resmi (`self` dan CDN tepercaya), serta memblokir `object-src`.
+- **Referrer Policy (`no-referrer`)** mencegah kebocoran URL/referrer saat memuat resource eksternal.
+- **Proteksi XSS**: seluruh data dinamis yang dirender ke DOM melewati sanitasi `Utils.escapeHtml()`.
+- **Bebas rahasia**: tidak ada API key, token, password, `eval()`, maupun koneksi backend nyata.
+- **`.gitignore` & `.nojekyll`**: mencegah file lingkungan/rahasia ter-commit dan memastikan file statis disajikan langsung oleh GitHub Pages.
+
+---
+
 ## Struktur Folder
 
 ```text
 .
-├── index.html          # Kerangka SPA, navigasi semantik, section & modal
+├── .gitignore          # Mencegah file OS/editor/.env/kunci rahasia ter-commit
+├── .nojekyll           # Menyajikan aset statis langsung di GitHub Pages
+├── index.html          # Kerangka SPA, CSP, navigasi semantik, section & modal
 ├── css/
-│   └── style.css       # Custom properties, tema hijau/teal, dark mode, @media print
+│   └── style.css       # Custom properties, tema pine-emerald, dark mode, @media print
 ├── js/
 │   ├── data.js         # Dataset dummy realistis Indonesia & mapping prefix operator
 │   ├── utils.js        # Formatter, validator regex, generator kode, toast, jsPDF
