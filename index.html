@@ -168,28 +168,32 @@
         <section id="section-dashboard" class="spa-section active" aria-labelledby="pageTitle">
           <!-- Baris Atas: Balance Card + Metrik Ringkas -->
           <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 mb-6">
-            <div class="xl:col-span-7 balance-hero p-6 sm:p-7 flex flex-col justify-between min-h-[200px]">
-              <div class="flex items-start justify-between gap-4">
-                <div>
+            <div class="xl:col-span-7 balance-hero p-6 sm:p-7 flex flex-col justify-between min-h-[218px] stagger-item">
+              <div class="relative z-10 flex items-start justify-between gap-4">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-3 mb-4">
+                    <div class="card-chip" aria-hidden="true"></div>
+                    <span class="font-mono text-[11.5px] tracking-[0.18em] text-white/60">•••• 2215</span>
+                  </div>
                   <p class="text-[11px] font-semibold uppercase tracking-[0.08em] text-white/65">Saldo Simulasi</p>
-                  <div class="flex items-center gap-3 mt-2">
-                    <p id="dashboardBalance" class="text-[30px] sm:text-[36px] font-bold tracking-[-0.03em] leading-none">Rp5.500.000</p>
+                  <div class="flex items-center gap-3 mt-1.5">
+                    <p id="dashboardBalance" class="text-[30px] sm:text-[38px] font-bold tracking-[-0.03em] leading-none">Rp5.500.000</p>
                     <button id="toggleBalanceBtn" type="button" class="w-8 h-8 rounded-md bg-white/10 hover:bg-white/20 transition grid place-items-center text-white/80 cursor-pointer" aria-label="Sembunyikan atau tampilkan saldo">
                       <i id="toggleBalanceIcon" class="fa-regular fa-eye text-sm" aria-hidden="true"></i>
                     </button>
                   </div>
-                  <p class="text-[12.5px] text-white/70 mt-2.5">
+                  <p class="text-[12.5px] text-white/75 mt-2.5">
                     Pemilik akun: <span id="dashboardGreetingName" class="text-white font-medium">Tamu BayarKita</span>
                     <span class="mx-1.5 text-white/30">•</span>
-                    NIM: <span class="font-mono text-white/90">231011402215</span>
+                    <span class="font-mono text-white/85">231011402215</span>
                   </p>
                 </div>
-                <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/10 border border-white/15 text-[11px] font-medium text-white/85">
-                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Aktif
+                <span class="hidden sm:inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-medium text-white/90">
+                  <span class="live-dot"></span> Aktif
                 </span>
               </div>
 
-              <div class="flex flex-wrap items-center gap-2 mt-7">
+              <div class="relative z-10 flex flex-wrap items-center gap-2 mt-7">
                 <button type="button" data-open-topup class="balance-hero-btn balance-hero-btn-solid">
                   <i class="fa-solid fa-plus text-xs" aria-hidden="true"></i> Top Up Saldo
                 </button>
@@ -203,29 +207,35 @@
             </div>
 
             <div class="xl:col-span-5 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-1 gap-4">
-              <div class="surface-card p-5 flex items-center justify-between gap-4">
-                <div>
-                  <p class="text-[11px] font-semibold uppercase tracking-[0.06em] text-muted">Pengeluaran Bulan Ini</p>
-                  <p id="statMonthlySpend" class="text-[24px] font-bold tracking-[-0.02em] mt-1">Rp0</p>
-                  <p id="statMonthLabel" class="text-[12px] text-muted mt-0.5">Periode Desember 2026</p>
+              <div class="surface-card p-5 stagger-item">
+                <div class="flex items-start justify-between gap-4">
+                  <div>
+                    <p class="text-[11px] font-semibold uppercase tracking-[0.06em] text-muted">Pengeluaran Bulan Ini</p>
+                    <p id="statMonthlySpend" class="text-[24px] font-bold tracking-[-0.02em] mt-1">Rp0</p>
+                    <p id="statMonthLabel" class="text-[12px] text-muted mt-0.5">Periode Desember 2026</p>
+                  </div>
+                  <div class="icon-tile icon-tile-brand">
+                    <i class="fa-solid fa-arrow-trend-up" aria-hidden="true"></i>
+                  </div>
                 </div>
-                <div class="icon-tile icon-tile-brand">
-                  <i class="fa-solid fa-arrow-trend-up" aria-hidden="true"></i>
-                </div>
+                <div class="metric-bar" aria-hidden="true"><div class="metric-bar-fill" style="width: 38%;"></div></div>
               </div>
 
-              <div class="surface-card p-5 flex items-center justify-between gap-4">
-                <div>
-                  <p class="text-[11px] font-semibold uppercase tracking-[0.06em] text-muted">Total Transaksi</p>
-                  <div class="flex items-baseline gap-2 mt-1">
-                    <p id="statTotalTx" class="text-[24px] font-bold tracking-[-0.02em]">0</p>
-                    <span class="badge badge-success">100% Berhasil</span>
+              <div class="surface-card p-5 stagger-item">
+                <div class="flex items-start justify-between gap-4">
+                  <div>
+                    <p class="text-[11px] font-semibold uppercase tracking-[0.06em] text-muted">Total Transaksi</p>
+                    <div class="flex items-baseline gap-2 mt-1">
+                      <p id="statTotalTx" class="text-[24px] font-bold tracking-[-0.02em]">0</p>
+                      <span class="badge badge-success">100% Berhasil</span>
+                    </div>
+                    <p class="text-[12px] text-muted mt-0.5">Tersimpan di browser lokal</p>
                   </div>
-                  <p class="text-[12px] text-muted mt-0.5">Tersimpan di browser lokal</p>
+                  <div class="icon-tile">
+                    <i class="fa-solid fa-receipt" aria-hidden="true"></i>
+                  </div>
                 </div>
-                <div class="icon-tile">
-                  <i class="fa-solid fa-receipt" aria-hidden="true"></i>
-                </div>
+                <div class="metric-bar" aria-hidden="true"><div class="metric-bar-fill" style="width: 100%; opacity: 0.72;"></div></div>
               </div>
             </div>
           </div>
@@ -250,39 +260,45 @@
               <span class="text-[12px] text-muted">Pilih kategori pembayaran</span>
             </div>
             <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-              <button type="button" class="surface-card surface-card-hover p-4 text-left cursor-pointer" data-quick-bill="pln">
+              <button type="button" class="surface-card surface-card-hover p-4 text-left cursor-pointer stagger-item" data-quick-bill="pln">
+                <span class="accent-bar" style="background: #d97706;"></span>
                 <div class="icon-tile mb-3"><i class="fa-solid fa-bolt" aria-hidden="true"></i></div>
-                <p class="font-semibold text-[13.5px]">Listrik PLN</p>
+                <p class="font-semibold text-[13.5px] flex items-center gap-1.5"><span class="service-dot" style="background: #d97706;"></span>Listrik PLN</p>
                 <p class="text-[11.5px] text-muted mt-0.5">Pascabayar</p>
               </button>
 
-              <button type="button" class="surface-card surface-card-hover p-4 text-left cursor-pointer" data-quick-bill="pdam">
+              <button type="button" class="surface-card surface-card-hover p-4 text-left cursor-pointer stagger-item" data-quick-bill="pdam">
+                <span class="accent-bar" style="background: #0284c7;"></span>
                 <div class="icon-tile mb-3"><i class="fa-solid fa-droplet" aria-hidden="true"></i></div>
-                <p class="font-semibold text-[13.5px]">Air PDAM</p>
+                <p class="font-semibold text-[13.5px] flex items-center gap-1.5"><span class="service-dot" style="background: #0284c7;"></span>Air PDAM</p>
                 <p class="text-[11.5px] text-muted mt-0.5">Tagihan bulanan</p>
               </button>
 
-              <button type="button" class="surface-card surface-card-hover p-4 text-left cursor-pointer" data-quick-bill="internet">
+              <button type="button" class="surface-card surface-card-hover p-4 text-left cursor-pointer stagger-item" data-quick-bill="internet">
+                <span class="accent-bar" style="background: #4f46e5;"></span>
                 <div class="icon-tile mb-3"><i class="fa-solid fa-wifi" aria-hidden="true"></i></div>
-                <p class="font-semibold text-[13.5px]">Internet</p>
+                <p class="font-semibold text-[13.5px] flex items-center gap-1.5"><span class="service-dot" style="background: #4f46e5;"></span>Internet</p>
                 <p class="text-[11.5px] text-muted mt-0.5">Fiber &amp; WiFi</p>
               </button>
 
-              <button type="button" class="surface-card surface-card-hover p-4 text-left cursor-pointer" data-quick-bill="seminar">
+              <button type="button" class="surface-card surface-card-hover p-4 text-left cursor-pointer stagger-item" data-quick-bill="seminar">
+                <span class="accent-bar" style="background: #059669;"></span>
                 <div class="icon-tile mb-3"><i class="fa-solid fa-ticket" aria-hidden="true"></i></div>
-                <p class="font-semibold text-[13.5px]">Seminar / Event</p>
+                <p class="font-semibold text-[13.5px] flex items-center gap-1.5"><span class="service-dot" style="background: #059669;"></span>Seminar</p>
                 <p class="text-[11.5px] text-muted mt-0.5">Kode tiket</p>
               </button>
 
-              <button type="button" class="surface-card surface-card-hover p-4 text-left cursor-pointer" data-nav="tuition">
+              <button type="button" class="surface-card surface-card-hover p-4 text-left cursor-pointer stagger-item" data-nav="tuition">
+                <span class="accent-bar" style="background: var(--brand-primary);"></span>
                 <div class="icon-tile icon-tile-brand mb-3"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></div>
-                <p class="font-semibold text-[13.5px]">Biaya Kuliah</p>
+                <p class="font-semibold text-[13.5px] flex items-center gap-1.5"><span class="service-dot" style="background: var(--brand-primary);"></span>Biaya Kuliah</p>
                 <p class="text-[11.5px] text-muted mt-0.5">NIM &amp; Kode</p>
               </button>
 
-              <button type="button" class="surface-card surface-card-hover p-4 text-left cursor-pointer" data-nav="pulsa">
+              <button type="button" class="surface-card surface-card-hover p-4 text-left cursor-pointer stagger-item" data-nav="pulsa">
+                <span class="accent-bar" style="background: #e11d48;"></span>
                 <div class="icon-tile mb-3"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i></div>
-                <p class="font-semibold text-[13.5px]">Pulsa &amp; Data</p>
+                <p class="font-semibold text-[13.5px] flex items-center gap-1.5"><span class="service-dot" style="background: #e11d48;"></span>Pulsa &amp; Data</p>
                 <p class="text-[11.5px] text-muted mt-0.5">6 operator</p>
               </button>
             </div>
@@ -867,7 +883,8 @@
 
   <!-- MODAL 2: BUKTI PEMBAYARAN / STRUK -->
   <div id="receiptModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="receiptModalTitle">
-    <div class="modal-dialog">
+    <div class="modal-dialog overflow-hidden">
+      <div class="receipt-ticket-band no-print" aria-hidden="true"></div>
       <div class="flex items-center justify-between px-6 py-4 border-b border-subtle no-print">
         <h2 id="receiptModalTitle" class="text-[15px] font-bold">Bukti Pembayaran</h2>
         <button type="button" class="btn-ghost p-1.5 rounded-lg" data-close-modal="receiptModal" aria-label="Tutup struk">

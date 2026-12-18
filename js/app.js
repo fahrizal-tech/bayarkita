@@ -396,14 +396,14 @@ function openProfileModal() {
    ========================================================================== */
 function getCategoryMeta(category) {
   const map = {
-    PLN: { icon: "fa-bolt", brand: false },
-    PDAM: { icon: "fa-droplet", brand: false },
-    Internet: { icon: "fa-wifi", brand: false },
-    Seminar: { icon: "fa-ticket", brand: false },
-    SPP: { icon: "fa-graduation-cap", brand: true },
-    "Pulsa & Data": { icon: "fa-mobile-screen-button", brand: false },
+    PLN: { icon: "fa-bolt", brand: false, dot: "#d97706" },
+    PDAM: { icon: "fa-droplet", brand: false, dot: "#0284c7" },
+    Internet: { icon: "fa-wifi", brand: false, dot: "#4f46e5" },
+    Seminar: { icon: "fa-ticket", brand: false, dot: "#059669" },
+    SPP: { icon: "fa-graduation-cap", brand: true, dot: "#0f6b5e" },
+    "Pulsa & Data": { icon: "fa-mobile-screen-button", brand: false, dot: "#e11d48" },
   };
-  return map[category] || { icon: "fa-receipt", brand: false };
+  return map[category] || { icon: "fa-receipt", brand: false, dot: "#64748b" };
 }
 
 function renderDashboard() {
@@ -442,13 +442,16 @@ function renderDashboard() {
     .map((tx) => {
       const meta = getCategoryMeta(tx.category);
       return `
-        <div class="flex items-center justify-between gap-3 px-5 py-3.5 hover:bg-[var(--bg-subtle)] transition">
+        <div class="activity-row flex items-center justify-between gap-3 px-5 py-3.5">
           <div class="flex items-center gap-3 min-w-0">
             <div class="icon-tile ${meta.brand ? "icon-tile-brand" : ""}">
               <i class="fa-solid ${meta.icon}" aria-hidden="true"></i>
             </div>
             <div class="min-w-0">
-              <p class="text-[13.5px] font-semibold truncate">${Utils.escapeHtml(tx.title)}</p>
+              <p class="text-[13.5px] font-semibold truncate flex items-center gap-1.5">
+                <span class="service-dot" style="background: ${meta.dot};"></span>
+                <span class="truncate">${Utils.escapeHtml(tx.title)}</span>
+              </p>
               <p class="text-[12px] text-muted truncate">${Utils.escapeHtml(tx.customerName)} • ${Utils.formatDateShort(tx.date)}</p>
             </div>
           </div>
