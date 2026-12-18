@@ -307,7 +307,7 @@ function openProfileModal() {
   if (state.user.loggedIn) {
     body.innerHTML = `
       <div class="text-center mb-5">
-        <div class="w-16 h-16 rounded-full bg-[var(--brand-hero-bg)] dark:bg-[var(--brand-primary)] dark:text-[#06211d] text-white font-bold text-xl grid place-items-center mx-auto mb-3">
+        <div class="w-16 h-16 rounded-full bg-[#0d2b24] text-[#c6f05e] dark:bg-[#c6f05e] dark:text-[#0d2b24] text-white font-bold text-xl grid place-items-center mx-auto mb-3">
           ${Utils.escapeHtml(
             state.user.name
               .split(" ")
@@ -795,7 +795,7 @@ function renderStudentInstallments(student) {
       <!-- Identitas Mahasiswa -->
       <div class="p-6 border-b border-subtle bg-subtle flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div class="flex items-center gap-4">
-          <div class="w-14 h-14 rounded-2xl bg-[var(--brand-hero-bg)] dark:bg-[var(--brand-primary)] dark:text-[#06211d] text-white font-bold text-xl grid place-items-center flex-shrink-0">
+          <div class="w-14 h-14 rounded-2xl bg-[#0d2b24] text-[#c6f05e] dark:bg-[#c6f05e] dark:text-[#0d2b24] text-white font-bold text-xl grid place-items-center flex-shrink-0">
             <i class="fa-solid fa-user-graduate" aria-hidden="true"></i>
           </div>
           <div>

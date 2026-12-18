@@ -149,6 +149,7 @@ html.dark {
 html {
   scroll-behavior: smooth;
   font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: hidden;
 }
 
 body {
@@ -1157,6 +1158,9 @@ html.dark .mobile-bottom-nav {
   .workspace { padding: 6px 14px 100px; }
   .topbar { height: 60px; padding: 0 14px; }
   .modal-overlay { padding: 12px; }
+  .balance-hero-btn { padding: 8px 13px; font-size: 0.78rem; }
+  .mobile-nav-btn { min-width: 0; flex: 1; padding: 6px 4px; font-size: 0.64rem; }
+  .promo-lime-card { padding: 12px 14px; }
 }
 
 /* Print Stylesheet */
