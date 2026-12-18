@@ -396,22 +396,40 @@ function openProfileModal() {
    ========================================================================== */
 function getCategoryMeta(category) {
   const map = {
-    PLN: { icon: "fa-bolt", brand: false, dot: "#d97706" },
-    PDAM: { icon: "fa-droplet", brand: false, dot: "#0284c7" },
-    Internet: { icon: "fa-wifi", brand: false, dot: "#4f46e5" },
-    Seminar: { icon: "fa-ticket", brand: false, dot: "#059669" },
-    SPP: { icon: "fa-graduation-cap", brand: true, dot: "#0f6b5e" },
-    "Pulsa & Data": { icon: "fa-mobile-screen-button", brand: false, dot: "#e11d48" },
+    PLN: { icon: "fa-bolt", bg: "var(--pastel-pln)", fg: "var(--pastel-pln-ink)" },
+    PDAM: { icon: "fa-droplet", bg: "var(--pastel-pdam)", fg: "var(--pastel-pdam-ink)" },
+    Internet: { icon: "fa-wifi", bg: "var(--pastel-net)", fg: "var(--pastel-net-ink)" },
+    Seminar: { icon: "fa-ticket", bg: "var(--pastel-sem)", fg: "var(--pastel-sem-ink)" },
+    SPP: { icon: "fa-graduation-cap", bg: "var(--pastel-spp)", fg: "var(--pastel-spp-ink)" },
+    "Pulsa & Data": { icon: "fa-mobile-screen-button", bg: "var(--pastel-pulsa)", fg: "var(--pastel-pulsa-ink)" },
   };
-  return map[category] || { icon: "fa-receipt", brand: false, dot: "#64748b" };
+  return map[category] || { icon: "fa-receipt", bg: "var(--bg-subtle)", fg: "var(--text-primary)" };
 }
 
 function renderDashboard() {
   renderBalanceUI();
   renderUserUI();
 
-  const totalTx = state.transactions.length;
+  // Sapaan dinamis sesuai waktu + tanggal hari ini
   const now = new Date();
+  const hour = now.getHours();
+  const greet =
+    hour < 11 ? "Selamat pagi" : hour < 15 ? "Selamat siang" : hour < 18 ? "Selamat sore" : "Selamat malam";
+  const greetEl = document.getElementById("dynamicGreetingText");
+  if (greetEl) {
+    greetEl.textContent = `${greet} — bayar tagihan jadi santai.`;
+  }
+  const dateEl = document.getElementById("todayDateLabel");
+  if (dateEl) {
+    dateEl.textContent = now.toLocaleDateString("id-ID", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    });
+  }
+
+  const totalTx = state.transactions.length;
   const monthlySpend = state.transactions
     .filter((tx) => {
       const d = new Date(tx.date);
@@ -444,23 +462,20 @@ function renderDashboard() {
       return `
         <div class="activity-row flex items-center justify-between gap-3 px-5 py-3.5">
           <div class="flex items-center gap-3 min-w-0">
-            <div class="icon-tile ${meta.brand ? "icon-tile-brand" : ""}">
+            <div class="icon-tile" style="background: ${meta.bg}; color: ${meta.fg}; border-color: transparent;">
               <i class="fa-solid ${meta.icon}" aria-hidden="true"></i>
             </div>
             <div class="min-w-0">
-              <p class="text-[13.5px] font-semibold truncate flex items-center gap-1.5">
-                <span class="service-dot" style="background: ${meta.dot};"></span>
-                <span class="truncate">${Utils.escapeHtml(tx.title)}</span>
-              </p>
+              <p class="text-[13.5px] font-bold truncate">${Utils.escapeHtml(tx.title)}</p>
               <p class="text-[12px] text-muted truncate">${Utils.escapeHtml(tx.customerName)} • ${Utils.formatDateShort(tx.date)}</p>
             </div>
           </div>
           <div class="flex items-center gap-3 flex-shrink-0">
             <div class="text-right">
-              <p class="text-[13.5px] font-semibold tabular">${Utils.formatRupiah(tx.total)}</p>
-              <span class="text-[11px] font-medium text-[var(--success-text)]">${Utils.escapeHtml(tx.status)}</span>
+              <p class="text-[13.5px] font-bold font-display tabular">${Utils.formatRupiah(tx.total)}</p>
+              <span class="text-[11px] font-semibold text-[var(--success-text)]">${Utils.escapeHtml(tx.status)}</span>
             </div>
-            <button type="button" class="btn-ghost p-2 rounded-lg text-muted hover:text-[var(--brand-primary)]" data-view-receipt="${Utils.escapeHtml(tx.id)}" title="Lihat Struk" aria-label="Lihat struk ${Utils.escapeHtml(tx.id)}">
+            <button type="button" class="btn-ghost p-2 rounded-full text-muted hover:text-[var(--text-primary)]" data-view-receipt="${Utils.escapeHtml(tx.id)}" title="Lihat Struk" aria-label="Lihat struk ${Utils.escapeHtml(tx.id)}">
               <i class="fa-regular fa-file-lines text-sm"></i>
             </button>
           </div>
@@ -1606,11 +1621,11 @@ function renderExpenseChart() {
   if (!canvas || typeof Chart === "undefined") return;
 
   const isDark = document.documentElement.classList.contains("dark");
-  const textColor = isDark ? "#9aa7b8" : "#68737e";
-  const gridColor = isDark ? "rgba(148,163,184,0.1)" : "rgba(17,24,28,0.06)";
+  const textColor = isDark ? "#a5b5ae" : "#566862";
+  const gridColor = isDark ? "rgba(198,240,94,0.08)" : "rgba(13,43,36,0.06)";
   const barColors = isDark
-    ? ["#2bb5a0", "#4b6b78", "#3a8f82", "#5c7684", "#1f8a78", "#708594"]
-    : ["#0f6b5e", "#475569", "#1e8575", "#64748b", "#0b4f45", "#94a3b8"];
+    ? ["#94a3b8", "#38bdf8", "#818cf8", "#34d399", "#c6f05e", "#fb7185"]
+    : ["#d97706", "#0284c7", "#4f46e5", "#059669", "#0d2b24", "#e11d48"];
 
   const labels = ["PLN", "PDAM", "Internet", "Seminar", "SPP", "Pulsa & Data"];
   const totals = labels.map((cat) =>
@@ -1630,8 +1645,8 @@ function renderExpenseChart() {
           label: "Total Pengeluaran",
           data: totals,
           backgroundColor: barColors,
-          borderRadius: 6,
-          maxBarThickness: 40,
+          borderRadius: 10,
+          maxBarThickness: 42,
         },
       ],
     },

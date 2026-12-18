@@ -8,10 +8,10 @@
   <meta name="referrer" content="no-referrer" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';" />
 
-  <!-- Google Font: Plus Jakarta Sans -->
+  <!-- Google Fonts: Space Grotesk + Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -144,17 +144,17 @@
         </div>
 
         <div class="flex items-center gap-2 flex-shrink-0">
-          <button type="button" data-open-topup class="hidden md:inline-flex items-center gap-2.5 px-3 py-1.5 rounded-lg bg-subtle border border-subtle hover:border-[var(--border-strong)] transition text-[13px] font-semibold cursor-pointer" title="Simulasi top up saldo">
-            <span class="text-muted font-medium text-[12px]">Saldo</span>
+          <button type="button" data-open-topup class="hidden md:inline-flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-[var(--bg-surface)] border border-[var(--border-strong)] hover:border-[var(--text-primary)] transition text-[13px] font-bold cursor-pointer" title="Simulasi top up saldo">
+            <span class="w-2 h-2 rounded-full bg-[#c6f05e] border border-[#0d2b24]/30"></span>
             <span id="topbarBalance" class="tabular">Rp5.500.000</span>
             <i class="fa-solid fa-plus text-[10px] text-[var(--brand-primary)]" aria-hidden="true"></i>
           </button>
 
-          <button id="themeToggleBtn" type="button" class="btn btn-secondary !p-0 w-9 h-9 rounded-lg" aria-label="Ganti tema gelap atau terang" title="Dark / Light Mode">
+          <button id="themeToggleBtn" type="button" class="btn btn-secondary !p-0 w-9 h-9" aria-label="Ganti tema gelap atau terang" title="Dark / Light Mode">
             <i id="themeIcon" class="fa-regular fa-moon text-sm" aria-hidden="true"></i>
           </button>
 
-          <button id="topbarProfileBtn" type="button" class="btn btn-secondary !px-3 !py-2 !text-[13px]" aria-label="Profil pengguna">
+          <button id="topbarProfileBtn" type="button" class="btn btn-secondary !px-3.5 !py-2 !text-[13px]" aria-label="Profil pengguna">
             <i class="fa-regular fa-user text-xs text-muted" aria-hidden="true"></i>
             <span id="topbarProfileLabel" class="hidden sm:inline">Masuk</span>
           </button>
@@ -166,34 +166,43 @@
              SECTION 1: DASHBOARD
              ============================================================= -->
         <section id="section-dashboard" class="spa-section active" aria-labelledby="pageTitle">
-          <!-- Baris Atas: Balance Card + Metrik Ringkas -->
-          <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 mb-6">
-            <div class="xl:col-span-7 balance-hero p-6 sm:p-7 flex flex-col justify-between min-h-[218px] stagger-item">
+          <!-- Sapaan Dinamis Gen Z -->
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4 stagger-item">
+            <div class="greeting-pill">
+              <span class="live-dot !bg-[#0d2b24] dark:!bg-[#c6f05e]"></span>
+              <span id="dynamicGreetingText">Siap bayar tagihan tanpa ribet?</span>
+            </div>
+            <span id="todayDateLabel" class="text-[12px] font-semibold text-muted font-display"></span>
+          </div>
+
+          <!-- Bento Hero Grid -->
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 mb-5">
+            <div class="xl:col-span-7 balance-hero p-6 sm:p-7 flex flex-col justify-between min-h-[228px] stagger-item">
               <div class="relative z-10 flex items-start justify-between gap-4">
                 <div class="min-w-0">
-                  <div class="flex items-center gap-3 mb-4">
+                  <div class="flex items-center gap-3 mb-5">
                     <div class="card-chip" aria-hidden="true"></div>
-                    <span class="font-mono text-[11.5px] tracking-[0.18em] text-white/60">•••• 2215</span>
+                    <span class="font-display text-[12px] tracking-[0.16em] text-white/60">•••• 2215</span>
                   </div>
-                  <p class="text-[11px] font-semibold uppercase tracking-[0.08em] text-white/65">Saldo Simulasi</p>
+                  <p class="text-[11px] font-bold uppercase tracking-[0.1em] text-[#c6f05e]">Saldo Dompet</p>
                   <div class="flex items-center gap-3 mt-1.5">
-                    <p id="dashboardBalance" class="text-[30px] sm:text-[38px] font-bold tracking-[-0.03em] leading-none">Rp5.500.000</p>
-                    <button id="toggleBalanceBtn" type="button" class="w-8 h-8 rounded-md bg-white/10 hover:bg-white/20 transition grid place-items-center text-white/80 cursor-pointer" aria-label="Sembunyikan atau tampilkan saldo">
+                    <p id="dashboardBalance" class="text-[32px] sm:text-[42px] font-bold tracking-[-0.04em] leading-none">Rp5.500.000</p>
+                    <button id="toggleBalanceBtn" type="button" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 transition grid place-items-center text-white/85 cursor-pointer" aria-label="Sembunyikan atau tampilkan saldo">
                       <i id="toggleBalanceIcon" class="fa-regular fa-eye text-sm" aria-hidden="true"></i>
                     </button>
                   </div>
-                  <p class="text-[12.5px] text-white/75 mt-2.5">
-                    Pemilik akun: <span id="dashboardGreetingName" class="text-white font-medium">Tamu BayarKita</span>
+                  <p class="text-[12.5px] text-white/75 mt-3">
+                    <span id="dashboardGreetingName" class="text-white font-semibold">Tamu BayarKita</span>
                     <span class="mx-1.5 text-white/30">•</span>
-                    <span class="font-mono text-white/85">231011402215</span>
+                    <span class="font-display text-white/85">NIM 231011402215</span>
                   </p>
                 </div>
-                <span class="hidden sm:inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-medium text-white/90">
-                  <span class="live-dot"></span> Aktif
+                <span class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-[11px] font-bold text-white">
+                  <span class="live-dot"></span> Online
                 </span>
               </div>
 
-              <div class="relative z-10 flex flex-wrap items-center gap-2 mt-7">
+              <div class="relative z-10 flex flex-wrap items-center gap-2.5 mt-7">
                 <button type="button" data-open-topup class="balance-hero-btn balance-hero-btn-solid">
                   <i class="fa-solid fa-plus text-xs" aria-hidden="true"></i> Top Up Saldo
                 </button>
@@ -201,7 +210,7 @@
                   Bayar SPP
                 </button>
                 <button type="button" data-nav="bills" class="balance-hero-btn">
-                  Bayar Tagihan
+                  Cek Tagihan
                 </button>
               </div>
             </div>
@@ -210,95 +219,97 @@
               <div class="surface-card p-5 stagger-item">
                 <div class="flex items-start justify-between gap-4">
                   <div>
-                    <p class="text-[11px] font-semibold uppercase tracking-[0.06em] text-muted">Pengeluaran Bulan Ini</p>
-                    <p id="statMonthlySpend" class="text-[24px] font-bold tracking-[-0.02em] mt-1">Rp0</p>
+                    <p class="text-[11px] font-bold uppercase tracking-[0.08em] text-muted">Pengeluaran Bulan Ini</p>
+                    <p id="statMonthlySpend" class="text-[28px] font-bold tracking-[-0.03em] mt-1">Rp0</p>
                     <p id="statMonthLabel" class="text-[12px] text-muted mt-0.5">Periode Desember 2026</p>
                   </div>
                   <div class="icon-tile icon-tile-brand">
                     <i class="fa-solid fa-arrow-trend-up" aria-hidden="true"></i>
                   </div>
                 </div>
-                <div class="metric-bar" aria-hidden="true"><div class="metric-bar-fill" style="width: 38%;"></div></div>
+                <div class="metric-bar" aria-hidden="true"><div class="metric-bar-fill" style="width: 42%;"></div></div>
               </div>
 
               <div class="surface-card p-5 stagger-item">
                 <div class="flex items-start justify-between gap-4">
                   <div>
-                    <p class="text-[11px] font-semibold uppercase tracking-[0.06em] text-muted">Total Transaksi</p>
-                    <div class="flex items-baseline gap-2 mt-1">
-                      <p id="statTotalTx" class="text-[24px] font-bold tracking-[-0.02em]">0</p>
-                      <span class="badge badge-success">100% Berhasil</span>
+                    <p class="text-[11px] font-bold uppercase tracking-[0.08em] text-muted">Total Transaksi</p>
+                    <div class="flex items-baseline gap-2.5 mt-1">
+                      <p id="statTotalTx" class="text-[28px] font-bold tracking-[-0.03em]">0</p>
+                      <span class="badge badge-success">Semua Berhasil</span>
                     </div>
-                    <p class="text-[12px] text-muted mt-0.5">Tersimpan di browser lokal</p>
+                    <p class="text-[12px] text-muted mt-0.5">Tersimpan rapi di browser</p>
                   </div>
                   <div class="icon-tile">
                     <i class="fa-solid fa-receipt" aria-hidden="true"></i>
                   </div>
                 </div>
-                <div class="metric-bar" aria-hidden="true"><div class="metric-bar-fill" style="width: 100%; opacity: 0.72;"></div></div>
+                <div class="metric-bar" aria-hidden="true"><div class="metric-bar-fill" style="width: 100%;"></div></div>
               </div>
             </div>
           </div>
 
-          <!-- Strip Informasi Ringkas (Pengganti Promo Banner Klise) -->
-          <div class="surface-card px-5 py-3.5 mb-7 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <!-- Signature Matcha-Lime Strip -->
+          <div class="promo-lime-card px-5 py-3.5 mb-7 flex flex-col sm:flex-row sm:items-center justify-between gap-3 stagger-item">
             <div class="flex items-center gap-3 text-[13px]">
-              <span class="w-2 h-2 rounded-full bg-[var(--brand-primary)] flex-shrink-0"></span>
-              <p style="color: var(--text-secondary);">
-                <strong style="color: var(--text-primary);">Bebas biaya admin</strong> untuk seluruh pembelian Pulsa &amp; Paket Data periode semester genap 20252.
+              <span class="w-8 h-8 rounded-full bg-[#0d2b24] text-[#c6f05e] grid place-items-center text-xs flex-shrink-0">
+                <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+              </span>
+              <p class="font-medium">
+                <strong>Admin Rp0</strong> untuk semua transaksi Pulsa &amp; Paket Data semester genap 20252.
               </p>
             </div>
-            <button type="button" data-nav="pulsa" class="text-[12.5px] font-semibold text-[var(--brand-primary)] hover:underline whitespace-nowrap cursor-pointer text-left sm:text-right">
-              Buka Pulsa &amp; Data <i class="fa-solid fa-arrow-right text-[10px] ml-1" aria-hidden="true"></i>
+            <button type="button" data-nav="pulsa" class="inline-flex items-center gap-1.5 text-[12.5px] font-bold hover:underline whitespace-nowrap cursor-pointer text-left sm:text-right">
+              Isi sekarang <i class="fa-solid fa-arrow-right text-[10px]" aria-hidden="true"></i>
             </button>
           </div>
 
-          <!-- Quick Access Kategori Layanan -->
+          <!-- Quick Access Neo-Bento Service Tiles -->
           <div class="mb-7">
-            <div class="flex items-center justify-between mb-3">
-              <h2 class="text-[14px] font-bold tracking-tight">Layanan</h2>
-              <span class="text-[12px] text-muted">Pilih kategori pembayaran</span>
+            <div class="flex items-center justify-between mb-3.5">
+              <h2 class="text-[16px] font-bold tracking-tight">Pilih Layanan</h2>
+              <span class="text-[12px] text-muted">Cepat, jelas, tanpa ribet</span>
             </div>
-            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-              <button type="button" class="surface-card surface-card-hover p-4 text-left cursor-pointer stagger-item" data-quick-bill="pln">
-                <span class="accent-bar" style="background: #d97706;"></span>
-                <div class="icon-tile mb-3"><i class="fa-solid fa-bolt" aria-hidden="true"></i></div>
-                <p class="font-semibold text-[13.5px] flex items-center gap-1.5"><span class="service-dot" style="background: #d97706;"></span>Listrik PLN</p>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
+              <button type="button" class="bento-tile bento-pln stagger-item" data-quick-bill="pln">
+                <span class="bento-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+                <div class="bento-icon"><i class="fa-solid fa-bolt" aria-hidden="true"></i></div>
+                <p class="font-bold text-[14px]">Listrik PLN</p>
                 <p class="text-[11.5px] text-muted mt-0.5">Pascabayar</p>
               </button>
 
-              <button type="button" class="surface-card surface-card-hover p-4 text-left cursor-pointer stagger-item" data-quick-bill="pdam">
-                <span class="accent-bar" style="background: #0284c7;"></span>
-                <div class="icon-tile mb-3"><i class="fa-solid fa-droplet" aria-hidden="true"></i></div>
-                <p class="font-semibold text-[13.5px] flex items-center gap-1.5"><span class="service-dot" style="background: #0284c7;"></span>Air PDAM</p>
-                <p class="text-[11.5px] text-muted mt-0.5">Tagihan bulanan</p>
+              <button type="button" class="bento-tile bento-pdam stagger-item" data-quick-bill="pdam">
+                <span class="bento-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+                <div class="bento-icon"><i class="fa-solid fa-droplet" aria-hidden="true"></i></div>
+                <p class="font-bold text-[14px]">Air PDAM</p>
+                <p class="text-[11.5px] text-muted mt-0.5">Bulanan</p>
               </button>
 
-              <button type="button" class="surface-card surface-card-hover p-4 text-left cursor-pointer stagger-item" data-quick-bill="internet">
-                <span class="accent-bar" style="background: #4f46e5;"></span>
-                <div class="icon-tile mb-3"><i class="fa-solid fa-wifi" aria-hidden="true"></i></div>
-                <p class="font-semibold text-[13.5px] flex items-center gap-1.5"><span class="service-dot" style="background: #4f46e5;"></span>Internet</p>
+              <button type="button" class="bento-tile bento-net stagger-item" data-quick-bill="internet">
+                <span class="bento-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+                <div class="bento-icon"><i class="fa-solid fa-wifi" aria-hidden="true"></i></div>
+                <p class="font-bold text-[14px]">Internet</p>
                 <p class="text-[11.5px] text-muted mt-0.5">Fiber &amp; WiFi</p>
               </button>
 
-              <button type="button" class="surface-card surface-card-hover p-4 text-left cursor-pointer stagger-item" data-quick-bill="seminar">
-                <span class="accent-bar" style="background: #059669;"></span>
-                <div class="icon-tile mb-3"><i class="fa-solid fa-ticket" aria-hidden="true"></i></div>
-                <p class="font-semibold text-[13.5px] flex items-center gap-1.5"><span class="service-dot" style="background: #059669;"></span>Seminar</p>
-                <p class="text-[11.5px] text-muted mt-0.5">Kode tiket</p>
+              <button type="button" class="bento-tile bento-sem stagger-item" data-quick-bill="seminar">
+                <span class="bento-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+                <div class="bento-icon"><i class="fa-solid fa-ticket" aria-hidden="true"></i></div>
+                <p class="font-bold text-[14px]">Seminar</p>
+                <p class="text-[11.5px] text-muted mt-0.5">Tiket event</p>
               </button>
 
-              <button type="button" class="surface-card surface-card-hover p-4 text-left cursor-pointer stagger-item" data-nav="tuition">
-                <span class="accent-bar" style="background: var(--brand-primary);"></span>
-                <div class="icon-tile icon-tile-brand mb-3"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></div>
-                <p class="font-semibold text-[13.5px] flex items-center gap-1.5"><span class="service-dot" style="background: var(--brand-primary);"></span>Biaya Kuliah</p>
+              <button type="button" class="bento-tile bento-spp stagger-item" data-nav="tuition">
+                <span class="bento-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+                <div class="bento-icon"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></div>
+                <p class="font-bold text-[14px]">SPP Kuliah</p>
                 <p class="text-[11.5px] text-muted mt-0.5">NIM &amp; Kode</p>
               </button>
 
-              <button type="button" class="surface-card surface-card-hover p-4 text-left cursor-pointer stagger-item" data-nav="pulsa">
-                <span class="accent-bar" style="background: #e11d48;"></span>
-                <div class="icon-tile mb-3"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i></div>
-                <p class="font-semibold text-[13.5px] flex items-center gap-1.5"><span class="service-dot" style="background: #e11d48;"></span>Pulsa &amp; Data</p>
+              <button type="button" class="bento-tile bento-pulsa stagger-item" data-nav="pulsa">
+                <span class="bento-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+                <div class="bento-icon"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i></div>
+                <p class="font-bold text-[14px]">Pulsa &amp; Data</p>
                 <p class="text-[11.5px] text-muted mt-0.5">6 operator</p>
               </button>
             </div>
